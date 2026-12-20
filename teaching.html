@@ -1,182 +1,388 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="all">
+  <meta name="author" content="Aras Selvi">
+  <title>Aras Selvi &#8211; teaching</title>
+  <link rel="canonical" href="https://selvi-aras.github.io/teaching.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,400">
+  <link rel="stylesheet" href="./css/pixyll.css?202207191846">
 
-	<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-87FVSE5JQL"></script>
-		<script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());
-		
-		  gtag('config', 'G-87FVSE5JQL');
-	</script>
-    <title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-87FVSE5JQL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-87FVSE5JQL');
+  </script>
 
-            Aras Selvi
+  <style>
+    .teaching-page {
+      --teaching-border: #d9d7df;
+      --teaching-muted: #575561;
+      --teaching-accent: #2e80b4;
+      --teaching-panel: #fff;
+    }
 
-                &#8211; teaching
+    .teaching-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
 
+    .teaching-heading h3,
+    .teaching-institution h3 {
+      margin: 0;
+    }
 
-    </title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="all">
-    <meta name="author" content="Aras Selvi">
-		<meta name="keywords" content="Aras Selvi, Optimization, Robust Optimization, Differential Privacy, Imperial College London, The Alan Turing Institute, Tilburg University">
-    <link rel="canonical" href="https://selvi-aras.github.io/service.html">
+    .teaching-ucl-logo {
+      flex: none;
+      box-sizing: border-box;
+      width: 10rem;
+      height: auto;
+      padding: 0.6rem;
+      border: 1px solid var(--teaching-border);
+      border-radius: 0.3rem;
+      background: #fff;
+    }
 
-    <link rel="icon" href="data:,">
+    .teaching-role,
+    .teaching-programme,
+    .teaching-year {
+      color: var(--teaching-muted);
+      font-size: 0.9rem;
+    }
 
-    <!-- Fonts -->
-		<link rel="stylesheet"
-	     	  href="https://fonts.googleapis.com/css?family=Montserrat:700,400" type="text/css">
-    <!-- <link rel="stylesheet" href="https:://fonts.googleapis.com/css?family=Merriweather:700,400" type='text/css'> -->
+    .teaching-role {
+      margin: 0.25rem 0 0;
+    }
 
+    .teaching-modules {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-bottom: 1px solid var(--teaching-border);
+    }
 
+    .teaching-modules li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0 1rem;
+      margin: 0;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--teaching-border);
+    }
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./css/pixyll.css?202207191846" type="text/css">
+    .teaching-programme {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .teaching-year {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .teaching-past,
+    .teaching-executive {
+      margin-top: 1.75rem;
+    }
+
+    .teaching-picker {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .teaching-picker[hidden],
+    .teaching-institution[hidden] {
+      display: none;
+    }
+
+    .teaching-picker button {
+      position: relative;
+      display: grid;
+      min-height: 4.9rem;
+      place-items: center;
+      padding: 0.65rem 1.5rem 0.65rem 0.75rem;
+      border: 1px solid var(--teaching-border);
+      border-radius: 0.3rem;
+      background: #fff;
+      color: #575561;
+      cursor: pointer;
+    }
+
+    .teaching-picker button::after {
+      position: absolute;
+      inset-inline-end: 0.65rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg) translate(-0.1rem, -0.1rem);
+      content: "";
+    }
+
+    .teaching-picker button:hover,
+    .teaching-picker button[aria-expanded="true"] {
+      border-color: var(--teaching-accent);
+    }
+
+    .teaching-picker button[aria-expanded="true"]::after {
+      transform: rotate(225deg);
+    }
+
+    .teaching-picker button:focus-visible {
+      outline: 2px solid var(--teaching-accent);
+      outline-offset: 2px;
+    }
+
+    .teaching-picker img {
+      display: block;
+      width: min(100%, 9rem);
+      height: 3.25rem;
+      object-fit: contain;
+    }
+
+    .teaching-institution {
+      margin-top: 0.75rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--teaching-border);
+      border-radius: 0.3rem;
+      background: var(--teaching-panel);
+    }
+
+    .past-courses {
+      margin: 0.7rem 0 0;
+      padding-inline-start: 1.15rem;
+    }
+
+    .past-courses li + li {
+      margin-top: 0.35rem;
+    }
+
+    .past-courses span {
+      color: var(--teaching-muted);
+      font-size: 0.9rem;
+    }
+
+    .teaching-evaluation {
+      margin: 0.8rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .teaching-evaluation .special-tag {
+      display: inline-block;
+      padding-block: 0.2rem;
+      color: #20352a;
+    }
+
+    .teaching-executive a {
+      text-decoration: none;
+    }
+
+    @media (max-width: 32rem) {
+      .teaching-ucl-logo {
+        width: 7.5rem;
+      }
+
+      .teaching-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .teaching-page {
+        --teaching-border: #4b4859;
+        --teaching-muted: #c4c1cf;
+        --teaching-accent: #8ac3ec;
+        --teaching-panel: #1c1a25;
+      }
+    }
+  </style>
 </head>
 
 <body>
   <div class="mb4">
-
-    	<header class="site-header p2 center mb2">
-  <div class="mt2 wrap">
-    <div class="measure">
-
-        <a class="site-title" href="/">Aras Selvi</a>
-
-      <nav class="site-nav center mt2">
-
-	<a class="nav-link" href="./index.html">home</a>
-
-
-
-        <a class="nav-link" href="./publications.html">research</a>
-
-				<a class="nav-link" href="./service.html">service &amp awards</a>
-
-         <a class="nav-link" href="./talks.html">talks</a>
-
-				<a class="nav-active" href="./teaching.html">teaching</a>
-
-      </nav>
-    </div>
-  </div>
-</header>
-
-
-
-    <div class="p2" role="main">
-      <div class="measure">
-        <div>
-  <i>I believe that teaching is a very essential component of academia, and I have had the privilege of doing it in various forms. Below is a summary of my past and present teaching activities.</i>
-  <div class="center mt2 mb0">
-    <div class="p1" style="border: 2px solid #2e80b4; border-radius: 4px; display: inline-block;">
-      Please see a one-page intro about my <b>executive teaching</b> <a href="./files/Aras%20Selvi%20intro.pdf" target="_blank">here</a>.
-    </div>
-  </div>
-
-  <header>
-    <h1 class="h1">Course Development &amp Main Instructor</h1>
-  </header>
-	<!-- <i>The following are courses where I contribute to both the contents and delivery.</i> -->
-  <article>
-		<!-- <picture>
-		<source srcset="./files/LSE_logo.jpeg" width="40%" media="(prefers-color-scheme: dark)">
-		<img src="./files/LSE_logo.png" width="40%">
-		</picture> -->
-    <linedtitle><span><strong>London School of Economics</strong></span></linedtitle>
-		During my doctoral studies, I was affiliated with LSE as a guest teacher for five years. I was a main instructor of the course:
-    <ul>
-    <li> <b>Algorithmic Techniques in Machine Learning</b> <i>MSc Mathematics & Computation, MSc Operations Research, MSc Marketing</i> (Lent 2020-Lent 2024) </br>
-    <code class="special-tag px1 mr1">&#10024; LSE Teaching Award (2024; evaluated 4.8/5.0 out of n=30). </code>
-    </li>
-    </ul>
-    <!-- </br>  -->
-    <!-- I received an 2024 LSE Teaching Award, and my final average student teaching evaluation score was 4.8/5 (n = 30).</br> </br>  -->
-		<!-- <picture>
-		<source srcset="./files/emeritus_logo.jpeg" width="40%" media="(prefers-color-scheme: dark)">
-		<img src="./files/emeritus_logo.png" width="40%">
-		</picture> -->
-    <linedtitle><span><strong>Emeritus</strong></span></linedtitle>
-		I was a subject matter expert for the global online education firm EMERITUS, where I created content, wrote Python notebooks, and prepared coding challenges:
-    <ul>
-    <li> <b>Professional Certificate in Machine Learning and Artificial Intelligence</b> (2020-2021) </li>
-    </ul>
-</article>
-<header>
-	<h1 class="h1">Graduate Teaching Experience</h1>
-</header>
-<!-- <i>The following are courses where I contribute to both the contents and delivery.</i> -->
-<article>
-	<!-- <picture>
-	<source srcset="./files/ICBS_logo.jpeg" width="40%" media="(prefers-color-scheme: dark)">
-	<img src="./files/ICBS_logo.png" width="40%">
-	</picture> -->
-  <linedtitle><span><strong>Imperial Business School</strong></span></linedtitle>
-	At Imperial, was involved with the MSc Business Analytics Programme admissions between 2020 and 2023, where I prepared quantitative interview questions, interviewed prospective students, and evaluated their performance. </br></br>
-  
-  Additionally, I worked as a TA for various graduate-level courses:
-<ul>
-<li> <b>Advanced Machine Learning</b> <i>MSc Business Analytics (on campus)</i> (2024-2025) </li>
-<li> <b>Mathematics and Statistics</b> <i>MSc Business Analytics (on campus &amp online)</i> (2020-2023) </li>
-<li> <b>Optimisation and Decision Models</b> <i>MSc Business Analytics (online)</i>  (2021-2025) </li>
-<li> <b>Fundamentals of Database Technologies</b> <i>MSc Business Analytics (online)</i>  (2021) </li>
-<li> <b>Machine Learning</b> <i>MSc Business Analytics (online)</i>  (2021) </li>
-<li> <b>Big Data, AI &amp Machine Learning</b> <i>MBA (full-time, executive, weekend, online)</i>  (2021-2023) </li>
-<li> <b>Data Structures and Algorithms with Python</b> <i>MSc Fintech, MSc RMFE, MSc Business Analytics</i>  (2021) </li>
-<li> <b>CPSE Optimisation Course for Professionals</b> <i>Imperial College London</i>  (2020) </li>
-</ul>
-
-<linedtitle><span><strong>London Business School</strong></span></linedtitle>
-	During my PhD, I collaborated with London Business School as a tutor:
-<ul>
-<li> <b>Decision and Risk Analysis</b> <i>MiM</i> (2022) </li>
-<li> <b>Data Visualisation and Storytelling</b> <i>Master in Analytics &amp Management</i> (2022) </li>
-<li> <b>Data Science for Business Analytics and Management</b> <i>Master in Analytics &amp Management</i> (2020-2023) </li>
-<li> <b>Data Mining for Business Intelligence</b> <i>MBA (full-time, executive, Sloan)</i>  (2021) </li>
-<li> <b>Applied Statistics</b> <i>Master in Analytics &amp Management</i>  (2022) </li>
-<li> <b>Data Analytics for Managers</b> <i>MBA, MiM</i>  (2022) </li>
-<li> <b>Decision Analytics &amp Modelling</b> <i>Master in Analytics &amp Management</i>  (2023) </li>
-<li> <b>Business Analytics</b> <i>MBA, MiM</i>  (2023) </li>
-</ul>
-</article>
-<header>
-	<h1 class="h1">Undergraduate Teaching Experience</h1>
-</header>
-<!-- <i>The following are courses where I contribute to both the contents and delivery.</i> -->
-<article>
-<!-- <a><img src="./files/Tilburg_logo.png" width="40%" style="margin: 0px 20px 0px 0px;"></a><a><img src="./files/ozu_logo.png" width="40%" style="margin: 0px 20px 0px 0px;"></a></br> -->
-<linedtitle><span><strong>Tilburg University</strong></span></linedtitle>
-During my research master programme in Tilburg, I worked as a teaching assistant:
-<ul>
-<li> <b>Mathematics</b> <i>BSc Social Sciences</i> (2019) </li>
-<li> <b>Decision Making for Business Analytics</b> <i>MSc Business Analytics &amp OR </i> (2018) </li>
-</ul>
-<!-- <strong>----------- Ozyegin University</strong> -->
-<linedtitle><span><strong>Ozyegin University</strong></span></linedtitle>
-At Ozyegin University, I worked as an undergraduate teaching assistant:
-<ul>
-<li> <b>Operations Research I</b> <i>BSc Industrial Engineering</i> (2017) </li>
-<li> <b>Productions Systems Analysis</b> <i>BSc Industrial Engineering</i> (2017) </li>
-<li> <b>Physics 102</b> <i>All Engineering BSc programmes</i> (2016) </li>
-</ul>
-</br>
-
-  <!-- <div class="mt3">
-  <code class="last-updated px1">
-		Updated on 31 July 2024.
-	</code>
-  </div> -->
-</div>
+    <header class="site-header p2 center mb2">
+      <div class="mt2 wrap">
+        <div class="measure">
+          <a class="site-title" href="/">Aras Selvi</a>
+          <nav class="site-nav center mt2">
+            <a class="nav-link" href="./index.html">home</a>
+            <a class="nav-link" href="./publications.html">research</a>
+            <a class="nav-link" href="./service.html">service &amp; awards</a>
+            <a class="nav-link" href="./talks.html">talks</a>
+            <a class="nav-active" href="./teaching.html" aria-current="page">teaching</a>
+          </nav>
+        </div>
       </div>
-    </div>
+    </header>
+
+    <main class="teaching-page p2">
+      <div class="measure">
+        <header>
+          <h1 class="h1">Teaching Experience</h1>
+        </header>
+
+        <section aria-labelledby="current-teaching-title">
+          <h2 class="h2-with-line" id="current-teaching-title">Current Teaching</h2>
+          <header class="teaching-heading">
+            <img class="teaching-ucl-logo" src="./files/ucl-som-logo.png" width="430" height="145" alt="">
+            <div>
+              <h3 id="ucl-teaching">UCL School of Management</h3>
+              <p class="teaching-role">Module leader</p>
+            </div>
+          </header>
+          <ul class="teaching-modules">
+            <li>
+              <strong>Machine Learning and AI for Marketing</strong>
+              <span class="teaching-year">2027</span>
+              <span class="teaching-programme">MSc Marketing Science</span>
+            </li>
+            <li>
+              <strong>Supply Chain Analytics</strong>
+              <span class="teaching-year">2028</span>
+              <span class="teaching-programme">MSc Supply Chain Management</span>
+            </li>
+            <li>
+              <strong>Optimization Methods</strong>
+              <span class="teaching-year">2028</span>
+              <span class="teaching-programme">PhD Management</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="teaching-past" aria-labelledby="past-teaching-title">
+          <h2 class="h2-with-line" id="past-teaching-title">Past Teaching</h2>
+
+          <div class="teaching-picker" hidden>
+            <button type="button" aria-controls="imperial-teaching" aria-expanded="false">
+              <img src="./files/imperial-business-school.svg" width="315" height="80" alt="Imperial Business School">
+            </button>
+            <button type="button" aria-controls="lse-teaching" aria-expanded="false">
+              <img src="./files/LSE_logo.png" width="2560" height="912" alt="London School of Economics">
+            </button>
+            <button type="button" aria-controls="lbs-teaching" aria-expanded="false">
+              <img src="./files/LBS_logo.png" width="1042" height="1042" alt="London Business School">
+            </button>
+            <button type="button" aria-controls="tilburg-teaching" aria-expanded="false">
+              <img src="./files/Tilburg_logo.png" width="1312" height="333" alt="Tilburg University">
+            </button>
+            <button type="button" aria-controls="ozyegin-teaching" aria-expanded="false">
+              <img src="./files/ozu_logo.png" width="2560" height="762" alt="Özyeğin University">
+            </button>
+            <button type="button" aria-controls="emeritus-teaching" aria-expanded="false">
+              <img src="./files/emeritus_logo.png" width="1598" height="507" alt="Emeritus">
+            </button>
+          </div>
+
+          <section class="teaching-institution" id="imperial-teaching" aria-labelledby="imperial-title">
+            <h3 id="imperial-title">Imperial Business School</h3>
+            <p class="teaching-role">Teaching assistant</p>
+            <ul class="past-courses">
+              <li><strong>Advanced Machine Learning</strong> <span>MSc Business Analytics (on campus) · 2024–2025</span></li>
+              <li><strong>Mathematics and Statistics</strong> <span>MSc Business Analytics (on campus &amp; online) · 2020–2023</span></li>
+              <li><strong>Optimisation and Decision Models</strong> <span>MSc Business Analytics (online) · 2021–2025</span></li>
+              <li><strong>Fundamentals of Database Technologies</strong> <span>MSc Business Analytics (online) · 2021</span></li>
+              <li><strong>Machine Learning</strong> <span>MSc Business Analytics (online) · 2021</span></li>
+              <li><strong>Big Data, AI &amp; Machine Learning</strong> <span>MBA (full-time, executive, weekend, online) · 2021–2023</span></li>
+              <li><strong>Data Structures and Algorithms with Python</strong> <span>MSc Fintech, MSc RMFE, MSc Business Analytics · 2021</span></li>
+              <li><strong>CPSE Optimisation Course for Professionals</strong> <span>Imperial College London · 2020</span></li>
+            </ul>
+          </section>
+
+          <section class="teaching-institution" id="lse-teaching" aria-labelledby="lse-title">
+            <h3 id="lse-title">London School of Economics</h3>
+            <p class="teaching-role">Guest teacher and main instructor</p>
+            <ul class="past-courses">
+              <li><strong>Algorithmic Techniques in Machine Learning</strong> <span>MSc Mathematics &amp; Computation, MSc Operations Research, MSc Marketing · Lent 2020–Lent 2024</span></li>
+            </ul>
+            <p class="teaching-evaluation">
+              <span class="special-tag px1">&#10024; LSE Teaching Award (2024) · Student evaluation 4.8/5.0 (n = 30)</span>
+            </p>
+          </section>
+
+          <section class="teaching-institution" id="lbs-teaching" aria-labelledby="lbs-title">
+            <h3 id="lbs-title">London Business School</h3>
+            <p class="teaching-role">Tutor</p>
+            <ul class="past-courses">
+              <li><strong>Decision and Risk Analysis</strong> <span>MiM · 2022</span></li>
+              <li><strong>Data Visualisation and Storytelling</strong> <span>Master in Analytics &amp; Management · 2022</span></li>
+              <li><strong>Data Science for Business Analytics</strong> <span>Master in Analytics &amp; Management · 2020–2023</span></li>
+              <li><strong>Data Mining for Business Intelligence</strong> <span>MBA (full-time, executive, Sloan) · 2021</span></li>
+              <li><strong>Applied Statistics</strong> <span>Master in Analytics &amp; Management · 2022</span></li>
+              <li><strong>Data Analytics for Managers</strong> <span>MBA, MiM · 2022</span></li>
+              <li><strong>Decision Analytics &amp; Modelling</strong> <span>Master in Analytics &amp; Management · 2023</span></li>
+              <li><strong>Business Analytics</strong> <span>MBA, MiM · 2023</span></li>
+            </ul>
+          </section>
+
+          <section class="teaching-institution" id="tilburg-teaching" aria-labelledby="tilburg-title">
+            <h3 id="tilburg-title">Tilburg University</h3>
+            <p class="teaching-role">Teaching assistant</p>
+            <ul class="past-courses">
+              <li><strong>Mathematics</strong> <span>BSc Social Sciences · 2019</span></li>
+              <li><strong>Decision Making for Business Analytics</strong> <span>MSc Business Analytics &amp; OR · 2018</span></li>
+            </ul>
+          </section>
+
+          <section class="teaching-institution" id="ozyegin-teaching" aria-labelledby="ozyegin-title">
+            <h3 id="ozyegin-title">Özyeğin University</h3>
+            <p class="teaching-role">Teaching assistant</p>
+            <ul class="past-courses">
+              <li><strong>Operations Research I</strong> <span>BSc Industrial Engineering · 2017</span></li>
+              <li><strong>Productions Systems Analysis</strong> <span>BSc Industrial Engineering · 2017</span></li>
+              <li><strong>Physics 102</strong> <span>All Engineering BSc programmes · 2016</span></li>
+            </ul>
+          </section>
+
+          <section class="teaching-institution" id="emeritus-teaching" aria-labelledby="emeritus-title">
+            <h3 id="emeritus-title">Emeritus</h3>
+            <p class="teaching-role">Subject matter expert</p>
+            <ul class="past-courses">
+              <li><strong>Professional Certificate in Machine Learning and Artificial Intelligence</strong> <span>2020–2021</span></li>
+            </ul>
+          </section>
+        </section>
+
+        <section class="teaching-executive" aria-labelledby="executive-education-title">
+          <h2 class="h2-with-line" id="executive-education-title">Executive Education</h2>
+          <p>Please see a one-page intro about my <strong>executive teaching</strong> <a href="./files/Aras%20Selvi%20intro.pdf" target="_blank">here</a>.</p>
+        </section>
+      </div>
+    </main>
   </div>
 
+  <script>
+    const picker = document.querySelector('.teaching-picker');
+    const institutions = Array.from(picker.querySelectorAll('button'), button => ({
+      button,
+      panel: document.getElementById(button.getAttribute('aria-controls')),
+    }));
 
+    for (const { button, panel } of institutions) {
+      panel.hidden = true;
+      button.addEventListener('click', () => {
+        const opening = panel.hidden;
+
+        for (const institution of institutions) {
+          const expanded = opening && institution.panel === panel;
+          institution.panel.hidden = !expanded;
+          institution.button.setAttribute('aria-expanded', String(expanded));
+        }
+
+        if (opening) {
+          panel.querySelector('h3').scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    picker.hidden = false;
+  </script>
 </body>
 </html>
